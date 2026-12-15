@@ -1,0 +1,58 @@
+{
+  "id": "c180426b-483a-4440-ba45-228a374df2c3",
+  "name": "BeyondFieldServiceGPS",
+  "publisher": "BEYONDIT GmbH",
+  "version": "1.0.0.0",
+  "brief": "GPS coordinates and service item line addresses for the Mobile Service app",
+  "description": "Adds a latitude/longitude field to the service item line and sends the line's coordinates, or else its BeyondServiceItemTracking address, to the Mobile Service app.",
+  "privacyStatement": "https://beyondit.gmbh/en/privacy-policy",
+  "EULA": "https://beyondit.gmbh/en/general-terms-and-conditions",
+  "help": "https://www.beyondit.gmbh",
+  "url": "https://www.beyondit.gmbh",
+  "logo": "app.png",
+  "supportedLocales": [
+    "de-DE",
+    "en-US"
+  ],
+  "dependencies": [
+    {
+      "id": "f1135f7e-a91f-4768-8de1-d5f33ccab8bd",
+      "name": "BeyondMobileService",
+      "publisher": "BEYONDIT GmbH",
+      "version": "1.4.0.0"
+    },
+    {
+      "id": "12231526-8e21-4249-83a9-80cd9f03ea15",
+      "name": "BeyondServiceItemTracking",
+      "publisher": "BEYONDIT GmbH",
+      "version": "1.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
+  "runtime": "15.0",
+  "target": "Cloud",
+  "idRanges": [
+    {
+      "from": 54700,
+      "to": 54709
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "internalsVisibleTo": [
+    {
+      "id": "ecae08bf-a29c-457b-a6f7-1a2aaa7085bd",
+      "name": "BeyondFieldServiceGPSTest",
+      "publisher": "BEYONDIT GmbH"
+    }
+  ],
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ]
+}

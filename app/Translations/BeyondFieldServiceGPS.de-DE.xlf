@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="BeyondFieldServiceGPS">
+    <body>
+      <group id="body">
+        <trans-unit id="Codeunit 3174000094 - NamedType 4095408087" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter the coordinates as latitude, longitude in decimal degrees, for example 51.5112, 7.4714. Latitude must be between -90 and 90, longitude between -180 and 180.</source>
+          <target state="translated">Geben Sie die Koordinaten als Breitengrad, Längengrad in Dezimalgrad ein, z. B. 51.5112, 7.4714. Der Breitengrad muss zwischen -90 und 90 liegen, der Längengrad zwischen -180 und 180.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BYD GPS Coordinates - NamedType InvalidCoordinatesErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4083707111 - Field 3174000094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3770883554">
+          <source>Specifies the coordinates of the place of action as latitude, longitude in decimal degrees, for example 51.5112, 7.4714. When filled, the Mobile Service app navigates to these coordinates instead of the address.</source>
+          <target state="translated">Gibt die Koordinaten des Einsatzorts als Breitengrad, Längengrad in Dezimalgrad an, z. B. 51.5112, 7.4714. Wenn das Feld gefüllt ist, navigiert die Mobile Service-App zu diesen Koordinaten statt zur Adresse.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BYD GPS Service Item Line - Field BYD GPS Coordinates - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4083707111 - Field 3174000094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3770883554">
+          <source>Latitude, Longitude</source>
+          <target state="translated">Breiten-, Längengrad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BYD GPS Service Item Line - Field BYD GPS Coordinates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1685271055 - EnumValue 3740517324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1076786703">
+          <source>BeyondFieldServiceGPS</source>
+          <target state="translated">BeyondFieldServiceGPS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BYD GPS Address Repo - EnumValue BeyondFieldServiceGPS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 333145557 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Service GPS</source>
+          <target state="translated">Field Service GPS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BYD GPS - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>
