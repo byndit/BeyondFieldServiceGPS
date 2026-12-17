@@ -225,6 +225,98 @@ codeunit 54710 "BYD GPS Address Tests"
         Assert.ExpectedError('latitude, longitude');
     end;
 
+    [Test]
+    procedure ServiceItemCoordinatesAreNormalized()
+    var
+        ServiceItem: Record "Service Item";
+    begin
+        // [WHEN/THEN] The service item field accepts the same formats as the line field.
+        ServiceItem.Validate("BYD GPS Coordinates", ' 51,5112; 7,4714 ');
+        Assert.AreEqual('51.5112, 7.4714', ServiceItem."BYD GPS Coordinates", 'Decimal commas separated by a semicolon.');
+        asserterror ServiceItem.Validate("BYD GPS Coordinates", 'Hall 3');
+        Assert.ExpectedError('latitude, longitude');
+    end;
+
+    [Test]
+    procedure EnteringServiceItemFillsLineCoordinates()
+    var
+        Customer: Record Customer;
+        ServiceItem: Record "Service Item";
+        ServiceHeader: Record "Service Header";
+        ServiceItemLine: Record "Service Item Line";
+    begin
+        // [GIVEN] A service item with coordinates.
+        LibrarySales.CreateCustomer(Customer);
+        CreateServiceItemWithCoordinates(ServiceItem, Customer."No.", '51.5112, 7.4714');
+        LibraryService.CreateServiceHeader(ServiceHeader, ServiceHeader."Document Type"::Order, Customer."No.");
+
+        // [WHEN] The service item is entered on a service item line.
+        LibraryService.CreateServiceItemLine(ServiceItemLine, ServiceHeader, ServiceItem."No.");
+
+        // [THEN] The line has the service item's coordinates.
+        ServiceItemLine.Get(ServiceItemLine."Document Type", ServiceItemLine."Document No.", ServiceItemLine."Line No.");
+        Assert.AreEqual('51.5112, 7.4714', ServiceItemLine."BYD GPS Coordinates", 'The line must take the service item coordinates.');
+    end;
+
+    [Test]
+    procedure ChangingServiceItemReplacesItsCoordinates()
+    var
+        Customer: Record Customer;
+        ServiceItem: Record "Service Item";
+        OtherServiceItem: Record "Service Item";
+        ItemWithoutCoordinates: Record "Service Item";
+        ServiceHeader: Record "Service Header";
+        ServiceItemLine: Record "Service Item Line";
+    begin
+        // [GIVEN] A line with a service item that has coordinates.
+        LibrarySales.CreateCustomer(Customer);
+        CreateServiceItemWithCoordinates(ServiceItem, Customer."No.", '51.5112, 7.4714');
+        CreateServiceItemWithCoordinates(OtherServiceItem, Customer."No.", '48.1374, 11.5755');
+        LibraryService.CreateServiceItem(ItemWithoutCoordinates, Customer."No.");
+        LibraryService.CreateServiceHeader(ServiceHeader, ServiceHeader."Document Type"::Order, Customer."No.");
+        LibraryService.CreateServiceItemLine(ServiceItemLine, ServiceHeader, ServiceItem."No.");
+        ServiceItemLine.Get(ServiceItemLine."Document Type", ServiceItemLine."Document No.", ServiceItemLine."Line No.");
+
+        // [WHEN/THEN] Another service item with coordinates replaces them.
+        ServiceItemLine.Validate("Service Item No.", OtherServiceItem."No.");
+        Assert.AreEqual('48.1374, 11.5755', ServiceItemLine."BYD GPS Coordinates", 'The new service item coordinates must be taken.');
+
+        // [WHEN/THEN] A service item without coordinates clears the ones of the previous service item.
+        ServiceItemLine.Validate("Service Item No.", ItemWithoutCoordinates."No.");
+        Assert.AreEqual('', ServiceItemLine."BYD GPS Coordinates", 'Coordinates of the previous service item must not stay.');
+    end;
+
+    [Test]
+    procedure CoordinatesTypedOnTheLineStayWithoutServiceItemCoordinates()
+    var
+        Customer: Record Customer;
+        ServiceItem: Record "Service Item";
+        OtherServiceItem: Record "Service Item";
+        ServiceHeader: Record "Service Header";
+        ServiceItemLine: Record "Service Item Line";
+    begin
+        // [GIVEN] A line whose coordinates were typed on the line, and service items without coordinates.
+        LibrarySales.CreateCustomer(Customer);
+        LibraryService.CreateServiceItem(ServiceItem, Customer."No.");
+        LibraryService.CreateServiceItem(OtherServiceItem, Customer."No.");
+        LibraryService.CreateServiceHeader(ServiceHeader, ServiceHeader."Document Type"::Order, Customer."No.");
+        LibraryService.CreateServiceItemLine(ServiceItemLine, ServiceHeader, ServiceItem."No.");
+        SetCoordinates(ServiceItemLine, '52.52, 13.405');
+
+        // [WHEN] Another service item without coordinates is entered.
+        ServiceItemLine.Validate("Service Item No.", OtherServiceItem."No.");
+
+        // [THEN] The typed coordinates stay.
+        Assert.AreEqual('52.52, 13.405', ServiceItemLine."BYD GPS Coordinates", 'Coordinates typed on the line must stay.');
+    end;
+
+    local procedure CreateServiceItemWithCoordinates(var ServiceItem: Record "Service Item"; CustomerNo: Code[20]; Coordinates: Text)
+    begin
+        LibraryService.CreateServiceItem(ServiceItem, CustomerNo);
+        ServiceItem.Validate("BYD GPS Coordinates", Coordinates);
+        ServiceItem.Modify(false);
+    end;
+
     local procedure SetCoordinates(var ServiceItemLine: Record "Service Item Line"; Coordinates: Text)
     begin
         ServiceItemLine.Get(ServiceItemLine."Document Type", ServiceItemLine."Document No.", ServiceItemLine."Line No.");
