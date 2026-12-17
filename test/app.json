@@ -2,7 +2,7 @@
   "id": "ecae08bf-a29c-457b-a6f7-1a2aaa7085bd",
   "name": "BeyondFieldServiceGPSTest",
   "publisher": "BEYONDIT GmbH",
-  "version": "1.0.0.0",
+  "version": "1.1.0.0",
   "brief": "Tests for BeyondFieldServiceGPS",
   "description": "Tests for BeyondFieldServiceGPS.",
   "privacyStatement": "https://beyondit.gmbh/en/privacy-policy",
@@ -54,7 +54,7 @@
       "id": "c180426b-483a-4440-ba45-228a374df2c3",
       "name": "BeyondFieldServiceGPS",
       "publisher": "BEYONDIT GmbH",
-      "version": "1.0.0.0"
+      "version": "1.1.0.0"
     }
   ],
   "screenshots": [],

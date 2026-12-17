@@ -5,5 +5,6 @@ permissionset 54700 "BYD GPS"
     Permissions =
         codeunit "BYD GPS Address" = X,
         codeunit "BYD GPS Worksheet Address" = X,
-        codeunit "BYD GPS Coordinates" = X;
+        codeunit "BYD GPS Coordinates" = X,
+        codeunit "BYD GPS Line Coordinates" = X;
 }

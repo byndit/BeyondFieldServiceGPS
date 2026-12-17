@@ -14,6 +14,10 @@ Mobile Service Setup > **Address Repository** = `BeyondFieldServiceGPS`. With an
 The field "Latitude, Longitude" is on the Service Item Lines list and on the Service Item Worksheet ("Place of Action").
 It accepts `51.5112, 7.4714`, `51.5112,7.4714` or `51,5112; 7,4714` and stores the first form.
 
+The same field is on the Service Item Card (and, hidden by default, on the Service Item List). When a service item is
+entered on a service item line, the line takes over the service item's coordinates. A service item without coordinates
+clears only coordinates that came from the previous service item; coordinates typed on the line stay.
+
 ## Dependencies
 
 BeyondMobileService, BeyondServiceItemTracking. Object IDs 54700..54709 (app), 54710..54720 (tests).

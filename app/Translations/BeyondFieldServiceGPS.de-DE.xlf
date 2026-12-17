@@ -9,6 +9,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BYD GPS Coordinates - NamedType InvalidCoordinatesErr</note>
         </trans-unit>
+        <trans-unit id="TableExtension 982374133 - Field 3174000094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 521506452">
+          <source>Specifies where the service item stands as latitude, longitude in decimal degrees, for example 51.5112, 7.4714. When the service item is entered on a service item line, the line takes over these coordinates.</source>
+          <target state="translated">Gibt den Standort des Serviceartikels als Breitengrad, Längengrad in Dezimalgrad an, z. B. 51.5112, 7.4714. Wenn der Serviceartikel in einer Serviceartikelzeile eingetragen wird, übernimmt die Zeile diese Koordinaten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BYD GPS Service Item - Field BYD GPS Coordinates - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 982374133 - Field 3174000094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 521506452">
+          <source>Latitude, Longitude</source>
+          <target state="translated">Breiten-, Längengrad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BYD GPS Service Item - Field BYD GPS Coordinates - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4083707111 - Field 3174000094 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3770883554">
           <source>Specifies the coordinates of the place of action as latitude, longitude in decimal degrees, for example 51.5112, 7.4714. When filled, the Mobile Service app navigates to these coordinates instead of the address.</source>
           <target state="translated">Gibt die Koordinaten des Einsatzorts als Breitengrad, Längengrad in Dezimalgrad an, z. B. 51.5112, 7.4714. Wenn das Feld gefüllt ist, navigiert die Mobile Service-App zu diesen Koordinaten statt zur Adresse.</target>

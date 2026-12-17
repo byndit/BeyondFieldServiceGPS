@@ -2,7 +2,7 @@
   "id": "c180426b-483a-4440-ba45-228a374df2c3",
   "name": "BeyondFieldServiceGPS",
   "publisher": "BEYONDIT GmbH",
-  "version": "1.0.0.0",
+  "version": "1.1.0.0",
   "brief": "GPS coordinates and service item line addresses for the Mobile Service app",
   "description": "Adds a latitude/longitude field to the service item line and sends the line's coordinates, or else its BeyondServiceItemTracking address, to the Mobile Service app.",
   "privacyStatement": "https://beyondit.gmbh/en/privacy-policy",
